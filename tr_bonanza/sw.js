@@ -1,5 +1,5 @@
 const GAME_ID = "tr_bonanza";
-const CACHE_NAME = `pwa-${GAME_ID}-1797771788`;
+const CACHE_NAME = `pwa-${GAME_ID}-1797773958`;
 const CACHE_PREFIX = `pwa-${GAME_ID}-`;
 
 const PRECACHE_URLS = [

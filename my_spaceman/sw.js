@@ -1,5 +1,5 @@
 const GAME_ID = "my_spaceman";
-const CACHE_NAME = `pwa-${GAME_ID}-1797771790`;
+const CACHE_NAME = `pwa-${GAME_ID}-1797773959`;
 const CACHE_PREFIX = `pwa-${GAME_ID}-`;
 
 const PRECACHE_URLS = [
