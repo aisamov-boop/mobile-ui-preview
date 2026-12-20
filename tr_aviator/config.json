@@ -1,0 +1,40 @@
+{
+  "game_id": "tr_aviator",
+  "name": "Air Jet",
+  "mode": "crash_live",
+  "video_fit": "cover",
+  "video_size": {
+    "width": 720,
+    "height": 1600
+  },
+  "checkpoints": [
+    0.0
+  ],
+  "haptic_cues": [
+    {
+      "time": 12.0,
+      "duration": 40,
+      "label": "CASHOUT"
+    }
+  ],
+  "hotspots": [
+    {
+      "label": "START / CASHOUT 1",
+      "action": "start",
+      "shape": "rect",
+      "x": 42.5,
+      "y": 73.5,
+      "w": 52.5,
+      "h": 7.0
+    },
+    {
+      "label": "START / CASHOUT 2",
+      "action": "start",
+      "shape": "rect",
+      "x": 42.5,
+      "y": 88.2,
+      "w": 52.5,
+      "h": 7.0
+    }
+  ]
+}
