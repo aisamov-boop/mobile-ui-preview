@@ -1,0 +1,9 @@
+# Local dev server & Python cache (never publish to GitHub Pages)
+serve_pwa.py
+__pycache__/
+*.py[cod]
+*.tmp
+*.bak
+*.swp
+.DS_Store
+Thumbs.db

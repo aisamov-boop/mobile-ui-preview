@@ -1,0 +1,26 @@
+{
+  "game_id": "ar_joker",
+  "name": "Joker's Jewels",
+  "mode": "slot_tap",
+  "video_fit": "cover",
+  "video_size": {
+    "width": 720,
+    "height": 1600
+  },
+  "checkpoints": [
+    0.0,
+    3.75
+  ],
+  "haptic_cues": [],
+  "hotspots": [
+    {
+      "label": "SPIN",
+      "action": "spin",
+      "shape": "circle",
+      "x": 33.0,
+      "y": 63.5,
+      "w": 34.0,
+      "h": 14.0
+    }
+  ]
+}

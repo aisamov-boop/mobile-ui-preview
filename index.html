@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090b10" />
+  <title>Mobile UI Preview</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: #090b10;
+      color: #f1f5f9;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .wrap {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+    header {
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #94a3b8;
+    }
+    .grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card {
+      background: #131824;
+      border: 1px solid #232d42;
+      border-radius: 18px;
+      overflow: hidden;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .card:active {
+      transform: scale(0.985);
+      border-color: #38bdf8;
+    }
+    .card-main {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .card-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #0b0f18;
+      border: 1px solid #2b3650;
+    }
+    .card-icon-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      color: #64748b;
+    }
+    .card-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .card-title {
+      margin: 0 0 4px;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .card-id {
+      font-size: 12px;
+      color: #64748b;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      margin-bottom: 8px;
+    }
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #38bdf8;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .meta-text {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .card-btn {
+      flex-shrink: 0;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .empty {
+      text-align: center;
+      color: #64748b;
+      padding: 32px 0;
+    }
+    footer {
+      margin-top: 28px;
+      font-size: 12px;
+      color: #475569;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Mobile UI Preview</h1>
+      <p class="subtitle">
+        Откройте игру в Chrome на Android и выберите <strong>«Добавить на главный экран»</strong> для установки как PWA.
+      </p>
+    </header>
+
+    <main class="grid">
+      <article class="card">
+        <a class="card-main" href="./ar_joker/">
+          <img src="./ar_joker/icon-192.png" alt="Joker&#x27;s Jewels" class="card-icon" loading="lazy" />
+          <div class="card-info">
+            <h2 class="card-title">Joker&#x27;s Jewels</h2>
+            <div class="card-id">./ar_joker/</div>
+            <div class="card-meta"><span class="badge">slot_tap</span> <span class="meta-text">7.5 MB</span></div>
+          </div>
+          <span class="card-btn">Открыть</span>
+        </a>
+      </article>
+      <article class="card">
+        <a class="card-main" href="./ar_olympus/">
+          <img src="./ar_olympus/icon-192.png" alt="Gates of Olympus" class="card-icon" loading="lazy" />
+          <div class="card-info">
+            <h2 class="card-title">Gates of Olympus</h2>
+            <div class="card-id">./ar_olympus/</div>
+            <div class="card-meta"><span class="badge">slot_tap</span> <span class="meta-text">11.8 MB</span></div>
+          </div>
+          <span class="card-btn">Открыть</span>
+        </a>
+      </article>
+    </main>
+
+    <footer>
+      Сборок: 2 &middot; Обновлено: 2026-12-20 12:39 UTC
+    </footer>
+  </div>
+</body>
+</html>
