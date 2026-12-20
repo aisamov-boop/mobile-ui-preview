@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bank-ar-blur-20261220-v2';
+const CACHE_NAME = 'bank-ar-blur-20261220-v3';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
