@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en-MY">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#fedc34" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <title>MAE</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      overscroll-behavior-y: contain;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: #ffffff;
+      color: #1a1a1a;
+    }
+
+    /* Pull-to-refresh floating Material spinner */
+    .ptr-indicator {
+      position: fixed;
+      top: -54px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .ptr-spinner {
+      width: 20px;
+      height: 20px;
+      border: 2.6px solid #fff0b3;
+      border-top-color: #1a1a1a;
+      border-radius: 50%;
+    }
+    .ptr-indicator.loading .ptr-spinner {
+      animation: ptrSpin 0.65s linear infinite;
+    }
+    @keyframes ptrSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    .shell {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background: #ffffff;
+    }
+
+    .screen {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 76px;
+      display: none;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .screen.active {
+      display: block;
+    }
+
+    /* === SCREEN 1: HOME === */
+    .hero-wrap {
+      background:
+        radial-gradient(circle at 12% 72%, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 50%),
+        radial-gradient(circle at 82% 22%, rgba(255, 190, 0, 0.45) 0%, rgba(255, 218, 30, 0) 55%),
+        linear-gradient(165deg, #ffda1a 0%, #ffd21f 48%, #ffe372 100%);
+      padding: 14px 18px 34px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-wave {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 30px;
+      width: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .user-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .avatar-box {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #232528;
+      border: 2px solid #ffffff;
+      color: #ffda1a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .gear-badge {
+      position: absolute;
+      right: -4px;
+      bottom: -3px;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #1a1a1a;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hello-col {
+      line-height: 1.2;
+    }
+    .hello-small {
+      font-size: 11.5px;
+      color: #423708;
+      font-weight: 500;
+    }
+    .hello-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #111111;
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .bell-btn {
+      position: relative;
+      color: #1a1a1a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .bell-dot {
+      position: absolute;
+      top: -1px;
+      right: 0;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #e11d48;
+      border: 1.5px solid #ffd51e;
+      display: none;
+    }
+    .bell-dot.show {
+      display: block;
+    }
+    .logout-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      color: #1a1a1a;
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Centered account hero */
+    .account-hero {
+      text-align: center;
+      padding: 4px 0 14px;
+    }
+    .acc-type {
+      font-size: 16px;
+      font-weight: 700;
+      color: #141414;
+      margin-bottom: 3px;
+    }
+    .acc-num {
+      font-size: 12px;
+      color: #5c4f17;
+      font-weight: 500;
+      letter-spacing: 0.6px;
+      margin-bottom: 10px;
+    }
+    .bal-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .bal-val {
+      font-size: 29px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      color: #111111;
+      transition: color 0.3s ease, transform 0.25s ease;
+    }
+    .bal-val.flash {
+      color: #0b8a42;
+      transform: scale(1.04);
+    }
+    .eye-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #374151;
+      cursor: pointer;
+    }
+    .view-all-link {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #2573c2;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+
+    /* Quick Actions */
+    .content-body {
+      padding: 12px 18px 18px;
+      background: #ffffff;
+    }
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .sec-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #141414;
+    }
+    .sec-action {
+      font-size: 13px;
+      font-weight: 600;
+      color: #2573c2;
+    }
+
+    .qa-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      row-gap: 18px;
+      column-gap: 6px;
+      margin-bottom: 16px;
+    }
+    .qa-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+    }
+    .qa-icon-box {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 6px;
+      position: relative;
+    }
+    .dine-badge {
+      position: absolute;
+      top: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #e11d48;
+      color: #ffffff;
+      font-size: 7px;
+      font-weight: 800;
+      padding: 1.5px 5px;
+      border-radius: 6px;
+      white-space: nowrap;
+      letter-spacing: 0.3px;
+    }
+    .qa-label {
+      font-size: 11.5px;
+      line-height: 1.25;
+      color: #2b2f35;
+      font-weight: 500;
+    }
+
+    .pager-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .p-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #d1d5db;
+    }
+    .p-dot.active {
+      background: #2573c2;
+    }
+
+    /* Tabung Promo Card (matching screenshot) */
+    .tabung-card {
+      background: linear-gradient(120deg, #eff2fb 0%, #e7ecfa 100%);
+      border-radius: 14px;
+      padding: 18px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .tabung-left {
+      max-width: 64%;
+    }
+    .tabung-title {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #141414;
+      margin-bottom: 12px;
+    }
+    .save-pill {
+      display: inline-block;
+      background: #141414;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 20px;
+    }
+    .coin-art {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #4b61e6 0%, #3748c9 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 300;
+      box-shadow: 0 12px 0 -4px rgba(75, 97, 230, 0.25), 0 22px 0 -8px rgba(75, 97, 230, 0.14);
+      flex-shrink: 0;
+    }
+
+    /* === SCREEN 2: ACCOUNTS & TRANSACTIONS === */
+    .acc-header {
+      background: #ffda1a;
+      color: #141414;
+      height: 54px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .acc-back {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      margin-left: -6px;
+      cursor: pointer;
+    }
+    .acc-header-title {
+      font-size: 16.5px;
+      font-weight: 700;
+    }
+
+    .acc-card-banner {
+      background: linear-gradient(150deg, #ffda1a 0%, #ffe566 100%);
+      padding: 10px 18px 20px;
+      border-bottom: 1px solid #f0e08a;
+    }
+    .acc-card-inner {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+    .acc-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+    .acc-card-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #141414;
+    }
+    .acc-card-no {
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 2px;
+    }
+    .acc-card-lbl {
+      font-size: 11.5px;
+      color: #6b7280;
+      margin-bottom: 3px;
+    }
+    .acc-card-bal {
+      font-size: 24px;
+      font-weight: 800;
+      color: #111111;
+      transition: color 0.3s ease;
+    }
+    .acc-card-bal.flash {
+      color: #0b8a42;
+    }
+
+    .tx-section {
+      background: #ffffff;
+      min-height: calc(100% - 190px);
+    }
+    .tx-day-bar {
+      background: #f5f6f8;
+      padding: 9px 18px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #6b7280;
+      border-bottom: 1px solid #eceef1;
+    }
+    .tx-row {
+      padding: 14px 18px;
+      border-bottom: 1px solid #f0f1f3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #ffffff;
+    }
+    .tx-row.new-entry {
+      background: #f2fbf6;
+      border-left: 4px solid #0b8a42;
+      animation: txSlideIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes txSlideIn {
+      from { opacity: 0; transform: translateY(-14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tx-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .tx-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .tx-badge.duitnow { background: #e3f7ec; color: #0b8a42; }
+    .tx-badge.grab { background: #e8f8ee; color: #00b14f; }
+    .tx-badge.mart { background: #fff3d6; color: #b45309; }
+    .tx-badge.tng { background: #e6f0ff; color: #1d4ed8; }
+    .tx-badge.zus { background: #eef2ff; color: #1e3a8a; }
+    .tx-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #141414;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tx-sub {
+      font-size: 12px;
+      color: #7c848e;
+      margin-top: 2px;
+    }
+    .tx-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .tx-amt {
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+    .tx-amt.plus { color: #0b8a42; }
+    .tx-amt.minus { color: #141414; }
+    .tx-time {
+      font-size: 11px;
+      color: #8b929a;
+      margin-top: 2px;
+    }
+
+    /* === DARK BOTTOM NAV BAR (MAE signature) === */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 62px;
+      background: #1e1f22;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      z-index: 40;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: #9ca3af;
+      font-size: 10px;
+      font-weight: 500;
+      cursor: pointer;
+      height: 100%;
+    }
+    .nav-item.active {
+      color: #ffda1a;
+      font-weight: 700;
+    }
+    .home-emblem {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffda1a;
+      color: #1e1f22;
+      font-size: 13px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-item:not(.active) .home-emblem {
+      background: #4b5563;
+      color: #1e1f22;
+    }
+    .scan-slot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .scan-pill {
+      background: #ffda1a;
+      color: #141414;
+      width: 64px;
+      height: 44px;
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    /* === HIDDEN SETTINGS MODAL === */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 345px;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #111827;
+    }
+    .preset-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .preset-btn {
+      padding: 8px 6px;
+      border-radius: 8px;
+      border: 1.5px solid #eab308;
+      background: #fefce8;
+      color: #141414;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .field { margin-bottom: 10px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #4b5563;
+      margin-bottom: 4px;
+    }
+    .field input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .modal-btns {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .m-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .m-btn.save { background: #ffda1a; color: #141414; }
+    .m-btn.cancel { background: #f3f4f6; color: #374151; }
+    .modal-hint {
+      margin-top: 10px;
+      font-size: 11px;
+      color: #6b7280;
+      line-height: 1.35;
+    }
+
+    /* Anti-OCR blur classes */
+    .ocr-blur {
+      display: inline-block;
+      filter: blur(4.2px);
+      -webkit-filter: blur(4.2px);
+      pointer-events: none;
+    }
+    .ocr-blur-strong {
+      display: inline-block;
+      filter: blur(5.5px);
+      -webkit-filter: blur(5.5px);
+      pointer-events: none;
+    }
+    .ocr-blur-keep-click {
+      filter: blur(4.2px);
+      -webkit-filter: blur(4.2px);
+    }
+  </style>
+</head>
+<body>
+  <div class="ptr-indicator" id="ptr"><div class="ptr-spinner"></div></div>
+
+  <div class="shell">
+    <!-- SCREEN 1: HOME -->
+    <div class="screen active" id="screen-home">
+      <div class="hero-wrap">
+        <div class="top-bar">
+          <div class="user-left" id="reset-trigger">
+            <div class="avatar-box">
+              <span id="ui-initials">AH</span>
+              <span class="gear-badge">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3.2"/>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/>
+                </svg>
+              </span>
+            </div>
+            <div class="hello-col">
+              <div class="hello-small">Hello,</div>
+              <div class="hello-name" id="ui-name">Amirul Hakim</div>
+            </div>
+          </div>
+
+          <div class="top-right">
+            <div class="bell-btn" onclick="switchTab('accounts')">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 8.5-3 8.5h18s-3-1.5-3-8.5"/>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+              <span class="bell-dot" id="bell-dot"></span>
+            </div>
+            <div class="logout-btn" id="settings-trigger">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                <polyline points="16 17 21 12 16 7"/>
+                <line x1="21" y1="12" x2="9" y2="12"/>
+              </svg>
+              <span>Logout</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="account-hero">
+          <div class="acc-type">Savings <span class="ocr-blur">Account</span></div>
+          <div class="acc-num ocr-blur-strong" id="ui-acc-num">1640 8219 4512</div>
+          <div class="bal-row">
+            <div class="bal-val" id="ui-balance">RM 48.50</div>
+            <div class="eye-circle" id="eye-toggle" aria-label="Toggle balance">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3.8-6 10-6 10 6 10 6-3.8 6-10 6S2 12 2 12z"/>
+                <circle cx="12" cy="12" r="2.8"/>
+              </svg>
+            </div>
+          </div>
+          <div>
+            <span class="view-all-link" onclick="switchTab('accounts')">View All <span class="ocr-blur">Accounts</span></span>
+          </div>
+        </div>
+
+        <svg class="hero-wave" viewBox="0 0 390 30" preserveAspectRatio="none">
+          <path d="M0,26 L295,26 Q332,26 352,12 Q368,2 390,2 L390,30 L0,30 Z" fill="#ffffff"/>
+        </svg>
+      </div>
+
+      <div class="content-body">
+        <div class="sec-head">
+          <span class="sec-title">Quick Actions</span>
+          <span class="sec-action">Customise</span>
+        </div>
+
+        <div class="qa-grid">
+          <div class="qa-item">
+            <div class="qa-icon-box">
+              <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+                <rect x="4" y="11" width="28" height="14" rx="7" fill="#ffda1a" stroke="#1a1a1a" stroke-width="1.8"/>
+                <circle cx="11" cy="18" r="1.6" fill="#1a1a1a"/>
+                <circle cx="15.7" cy="18" r="1.6" fill="#1a1a1a"/>
+                <circle cx="20.3" cy="18" r="1.6" fill="#1a1a1a"/>
+                <circle cx="25" cy="18" r="1.6" fill="#1a1a1a"/>
+              </svg>
+            </div>
+            <div class="qa-label">Secure2u</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-icon-box">
+              <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+                <rect x="6" y="6" width="20" height="22" rx="3" stroke="#1a1a1a" stroke-width="1.7" fill="#ffffff"/>
+                <rect x="9.5" y="9.5" width="13" height="6" rx="1" stroke="#1a1a1a" stroke-width="1.4"/>
+                <circle cx="24" cy="24" r="6.5" fill="#ffda1a" stroke="#1a1a1a" stroke-width="1.5"/>
+                
+              </svg>
+            </div>
+            <div class="qa-label"><span class="ocr-blur">ATM Cash</span>-out</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-icon-box">
+              <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+                <path d="M8 6h15v23l-3-2-3 2-3-2-3 2-3-2V6z" stroke="#1a1a1a" stroke-width="1.7" fill="#ffffff"/>
+                <line x1="11.5" y1="12" x2="19.5" y2="12" stroke="#1a1a1a" stroke-width="1.5"/>
+                <line x1="11.5" y1="16" x2="17" y2="16" stroke="#1a1a1a" stroke-width="1.5"/>
+                <circle cx="24.5" cy="22" r="6" fill="#ffda1a" stroke="#1a1a1a" stroke-width="1.5"/>
+                
+              </svg>
+            </div>
+            <div class="qa-label"><span class="ocr-blur">Pay</span> Bills</div>
+          </div>
+
+          <div class="qa-item" onclick="switchTab('accounts')">
+            <div class="qa-icon-box">
+              <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+                <circle cx="13" cy="12" r="4" stroke="#1a1a1a" stroke-width="1.7"/>
+                <path d="M7 24c0-3.2 2.7-5.5 6-5.5s6 2.3 6 5.5" stroke="#1a1a1a" stroke-width="1.7" stroke-linecap="round"/>
+                <circle cx="24.5" cy="18" r="6" fill="#ffda1a" stroke="#1a1a1a" stroke-width="1.5"/>
+                <path d="M22 18h5m-2-2 2 2-2 2" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="qa-label"><span class="ocr-blur">Transfer</span></div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-icon-box">
+              <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+                <rect x="11" y="12" width="14" height="17" rx="4" fill="#ffda1a" stroke="#1a1a1a" stroke-width="1.7"/>
+                <rect x="13" y="8" width="10" height="4" rx="1.5" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.7"/>
+                
+              </svg>
+            </div>
+            <div class="qa-label">Tabung</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-icon-box">
+              <span class="dine-badge">DINE-IN</span>
+              <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+                <path d="M18 30s-9.5-5.8-11-12a6.2 6.2 0 0 1 11-4.2A6.2 6.2 0 0 1 29 18c-1.5 6.2-11 12-11 12z" fill="#ffda1a" stroke="#1a1a1a" stroke-width="1.7"/>
+                <path d="M12.5 19.5l3.5 3.5 7.5-7.5" stroke="#1a1a1a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="qa-label">Sama-Sama Lokal</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-icon-box">
+              <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+                <rect x="8" y="8" width="14" height="19" rx="2" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.7"/>
+                <rect x="14" y="13" width="14" height="15" rx="2" fill="#ffda1a" stroke="#1a1a1a" stroke-width="1.7"/>
+                
+              </svg>
+            </div>
+            <div class="qa-label">Split Bill</div>
+          </div>
+
+          <div class="qa-item" onclick="switchTab('accounts')">
+            <div class="qa-icon-box">
+              <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+                <circle cx="18" cy="18" r="13" stroke="#1a1a1a" stroke-width="1.7" fill="#ffffff"/>
+                <circle cx="12.5" cy="18" r="1.6" fill="#1a1a1a"/>
+                <circle cx="18" cy="18" r="1.6" fill="#1a1a1a"/>
+                <circle cx="23.5" cy="18" r="1.6" fill="#1a1a1a"/>
+              </svg>
+            </div>
+            <div class="qa-label">View All</div>
+          </div>
+        </div>
+
+        <div class="pager-dots">
+          <span class="p-dot active"></span>
+          <span class="p-dot"></span>
+        </div>
+
+        <div class="tabung-card">
+          <div class="tabung-left">
+            <div class="tabung-title">Save up for something you love with Tabung.</div>
+            <span class="save-pill">Save Now</span>
+          </div>
+          <div class="coin-art"><span class="ocr-blur-strong">$</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 2: ACCOUNTS & TRANSACTIONS -->
+    <div class="screen" id="screen-accounts">
+      <div class="acc-header">
+        <div class="acc-back" onclick="switchTab('home')">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+          </svg>
+        </div>
+        <div class="acc-header-title">Savings <span class="ocr-blur">Account</span></div>
+      </div>
+
+      <div class="acc-card-banner">
+        <div class="acc-card-inner">
+          <div class="acc-card-top">
+            <div>
+              <div class="acc-card-name">Savings <span class="ocr-blur">Account</span>-i</div>
+              <div class="acc-card-no ocr-blur-strong" id="act-acc-num">1640 8219 4512</div>
+            </div>
+            <span style="font-size:11px;font-weight:700;background:#fef3c7;color:#92400e;padding:3px 8px;border-radius:10px;">Active</span>
+          </div>
+          <div class="acc-card-lbl">Available <span class="ocr-blur">Balance</span></div>
+          <div class="acc-card-bal" id="act-balance">RM 48.50</div>
+        </div>
+      </div>
+
+      <div class="tx-section" id="tx-list"></div>
+    </div>
+
+    <!-- DARK BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+      <div class="nav-item active" id="nav-home" onclick="switchTab('home')">
+        <div class="home-emblem"><span class="ocr-blur">M</span></div>
+        <span>Home</span>
+      </div>
+
+      <div class="nav-item" id="nav-accounts" onclick="switchTab('accounts')">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5" width="18" height="14" rx="2"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        <span><span class="ocr-blur">Accounts</span></span>
+      </div>
+
+      <div class="scan-slot">
+        <div class="scan-pill">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/>
+            <line x1="7" y1="12" x2="17" y2="12"/>
+          </svg>
+          <span>Scan</span>
+        </div>
+      </div>
+
+      <div class="nav-item">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/>
+          <path d="M22 12A10 10 0 0 0 12 2v10z"/>
+        </svg>
+        <span>Expenses</span>
+      </div>
+
+      <div class="nav-item">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="9" y1="15" x2="15" y2="15"/>
+        </svg>
+        <span>Apply</span>
+      </div>
+    </nav>
+  </div>
+
+  <!-- HIDDEN SETTINGS MODAL -->
+  <div class="modal-backdrop" id="settings-modal">
+    <div class="modal-box">
+      <div class="modal-title">Настройки съёмки (Малайзия)</div>
+      <div class="preset-row">
+        <button type="button" class="preset-btn" onclick="applyPreset(1420.50, 5760)">Tappy Bird (+5,760)</button>
+        <button type="button" class="preset-btn" onclick="applyPreset(985.40, 8250)">Astronaut (+8,250)</button>
+      </div>
+      <div class="field">
+        <label>Имя в шапке (после «Hello,»)</label>
+        <input type="text" id="in-name" value="Amirul Hakim" />
+      </div>
+      <div class="field">
+        <label>Номер счёта</label>
+        <input type="text" id="in-acc" value="1640 8219 4512" />
+      </div>
+      <div class="field">
+        <label>Баланс ДО (RM)</label>
+        <input type="number" step="0.01" id="in-before" value="48.50" />
+      </div>
+      <div class="field">
+        <label>Сумма заноса DuitNow (RM)</label>
+        <input type="number" step="0.01" id="in-win" value="2400.00" />
+      </div>
+      <div class="modal-btns">
+        <button class="m-btn cancel" onclick="closeSettings()">Отмена</button>
+        <button class="m-btn save" onclick="saveSettings()">Сохранить</button>
+      </div>
+      <div class="modal-hint">
+        • Свайп сверху вниз — обновить баланс<br/>
+        • Двойной тап по «Hello, Amirul Hakim» — сброс на ДО<br/>
+        • Удержание «Logout» (1.1 сек) — это меню
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_CFG = {
+      name: 'Amirul Hakim',
+      acc: '1640 8219 4512',
+      before: 1420.50,
+      win: 5760.00
+    };
+
+    let cfg = Object.assign({}, DEFAULT_CFG, JSON.parse(localStorage.getItem('mae_my_cfg_v2') || '{}'));
+    let isUpdated = false;
+    let isHidden = false;
+    let currentTab = 'home';
+
+    const ptrEl = document.getElementById('ptr');
+    const balEl = document.getElementById('ui-balance');
+    const actBalEl = document.getElementById('act-balance');
+    const bellDotEl = document.getElementById('bell-dot');
+    const txListEl = document.getElementById('tx-list');
+
+    function fmtRM(num) {
+      const fixed = Number(num).toFixed(2);
+      const parts = fixed.split('.');
+      const intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      return '<span class="ocr-blur-strong">RM</span> ' + intPart + '.' + parts[1];
+    }
+
+    function initialsOf(fullName) {
+      const parts = fullName.trim().split(/\s+/);
+      if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+      return (fullName.slice(0, 2) || 'AH').toUpperCase();
+    }
+
+    function nowHM() {
+      const d = new Date();
+      return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    }
+
+    function currentBal() {
+      return isUpdated ? (cfg.before + cfg.win) : cfg.before;
+    }
+
+    function renderUI(flash = false) {
+      document.getElementById('ui-name').textContent = cfg.name;
+      document.getElementById('ui-initials').textContent = initialsOf(cfg.name);
+      document.getElementById('ui-acc-num').textContent = cfg.acc;
+      document.getElementById('act-acc-num').textContent = cfg.acc;
+      bellDotEl.classList.toggle('show', isUpdated);
+
+      const balStr = fmtRM(currentBal());
+      balEl.innerHTML = isHidden ? '<span class="ocr-blur-strong">RM</span> ****' : balStr;
+      actBalEl.innerHTML = balStr;
+
+      if (flash) {
+        balEl.classList.add('flash');
+        actBalEl.classList.add('flash');
+        setTimeout(() => {
+          balEl.classList.remove('flash');
+          actBalEl.classList.remove('flash');
+        }, 750);
+      }
+
+      renderTransactions();
+    }
+
+    function renderTransactions() {
+      let html = '';
+
+      if (isUpdated) {
+        html += `
+          <div class="tx-day-bar">Today</div>
+          <div class="tx-row new-entry">
+            <div class="tx-left">
+              <div class="tx-badge duitnow">↓</div>
+              <div>
+                <div class="tx-title"><span class="ocr-blur">DuitNow Transfer</span></div>
+                <div class="tx-sub">Instant <span class="ocr-blur">Transfer</span> Received</div>
+              </div>
+            </div>
+            <div class="tx-right">
+              <div class="tx-amt plus">+${fmtRM(cfg.win)}</div>
+              <div class="tx-time">${nowHM()}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      html += `
+        <div class="tx-day-bar">Yesterday</div>
+        <div class="tx-row">
+          <div class="tx-left">
+            <div class="tx-badge grab">GF</div>
+            <div>
+              <div class="tx-title"><span class="ocr-blur">GrabFood</span> Malaysia</div>
+              <div class="tx-sub"><span class="ocr-blur">Debit Card</span> Purchase</div>
+            </div>
+          </div>
+          <div class="tx-right">
+            <div class="tx-amt minus">-<span class="ocr-blur-strong">RM</span> 24.90</div>
+            <div class="tx-time">20:14</div>
+          </div>
+        </div>
+        <div class="tx-row">
+          <div class="tx-left">
+            <div class="tx-badge mart">99</div>
+            <div>
+              <div class="tx-title"><span class="ocr-blur">99 Speedmart</span> Sdn Bhd</div>
+              <div class="tx-sub"><span class="ocr-blur">DuitNow</span> QR <span class="ocr-blur">Payment</span></div>
+            </div>
+          </div>
+          <div class="tx-right">
+            <div class="tx-amt minus">-<span class="ocr-blur-strong">RM</span> 18.60</div>
+            <div class="tx-time">14:30</div>
+          </div>
+        </div>
+
+        <div class="tx-day-bar">17 Dec 2026</div>
+        <div class="tx-row">
+          <div class="tx-left">
+            <div class="tx-badge tng">TNG</div>
+            <div>
+              <div class="tx-title"><span class="ocr-blur">Touch 'n Go</span> eWallet</div>
+              <div class="tx-sub">DuitNow Reload</div>
+            </div>
+          </div>
+          <div class="tx-right">
+            <div class="tx-amt minus">-<span class="ocr-blur-strong">RM</span> 50.00</div>
+            <div class="tx-time">09:12</div>
+          </div>
+        </div>
+        <div class="tx-row">
+          <div class="tx-left">
+            <div class="tx-badge zus">ZC</div>
+            <div>
+              <div class="tx-title"><span class="ocr-blur">ZUS Coffee</span> KL</div>
+              <div class="tx-sub"><span class="ocr-blur">DuitNow</span> QR <span class="ocr-blur">Payment</span></div>
+            </div>
+          </div>
+          <div class="tx-right">
+            <div class="tx-amt minus">-<span class="ocr-blur-strong">RM</span> 11.90</div>
+            <div class="tx-time">08:40</div>
+          </div>
+        </div>
+      `;
+
+      txListEl.innerHTML = html;
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.getElementById('screen-home').classList.toggle('active', tab === 'home');
+      document.getElementById('screen-accounts').classList.toggle('active', tab === 'accounts');
+      document.getElementById('nav-home').classList.toggle('active', tab === 'home');
+      document.getElementById('nav-accounts').classList.toggle('active', tab === 'accounts');
+    }
+
+    // Eye toggle
+    document.getElementById('eye-toggle').addEventListener('click', () => {
+      isHidden = !isHidden;
+      renderUI(false);
+    });
+
+    // Pull-to-refresh (touch + mouse drag)
+    let startY = 0, pulling = false, pullDist = 0, isLoading = false;
+
+    function activeScreenEl() {
+      return document.getElementById(currentTab === 'home' ? 'screen-home' : 'screen-accounts');
+    }
+
+    function onPullStart(y) {
+      if (isLoading) return;
+      if (activeScreenEl().scrollTop <= 0) {
+        startY = y;
+        pulling = true;
+      }
+    }
+
+    function onPullMove(y, ev) {
+      if (!pulling || isLoading) return;
+      const dy = y - startY;
+      if (dy > 4) {
+        if (ev && ev.cancelable) ev.preventDefault();
+        pullDist = Math.min(dy * 0.55, 115);
+        const scr = activeScreenEl();
+        scr.style.transition = 'none';
+        scr.style.transform = `translateY(${pullDist * 0.45}px)`;
+        ptrEl.style.transition = 'none';
+        ptrEl.style.opacity = Math.min(pullDist / 50, 1);
+        ptrEl.style.transform = `translate(-50%, ${pullDist + 16}px)`;
+        ptrEl.querySelector('.ptr-spinner').style.transform = `rotate(${pullDist * 3}deg)`;
+      }
+    }
+
+    function onPullEnd() {
+      if (!pulling || isLoading) return;
+      pulling = false;
+      const scr = activeScreenEl();
+      scr.style.transition = 'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1)';
+      ptrEl.style.transition = 'transform 0.22s ease, opacity 0.22s ease';
+
+      if (pullDist > 62) {
+        isLoading = true;
+        scr.style.transform = 'translateY(36px)';
+        ptrEl.classList.add('loading');
+        ptrEl.style.opacity = '1';
+        ptrEl.style.transform = 'translate(-50%, 72px)';
+
+        setTimeout(() => {
+          if (!isUpdated) {
+            isUpdated = true;
+            if (navigator.vibrate) navigator.vibrate(45);
+            renderUI(true);
+          }
+          scr.style.transform = 'translateY(0)';
+          ptrEl.classList.remove('loading');
+          ptrEl.style.opacity = '0';
+          ptrEl.style.transform = 'translate(-50%, 0)';
+          isLoading = false;
+        }, 700);
+      } else {
+        scr.style.transform = 'translateY(0)';
+        ptrEl.style.opacity = '0';
+        ptrEl.style.transform = 'translate(-50%, 0)';
+      }
+      pullDist = 0;
+    }
+
+    document.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) onPullStart(e.touches[0].clientY);
+    }, { passive: true });
+    document.addEventListener('touchmove', (e) => {
+      if (e.touches.length === 1) onPullMove(e.touches[0].clientY, e);
+    }, { passive: false });
+    document.addEventListener('touchend', onPullEnd);
+
+    let mouseDown = false;
+    document.addEventListener('mousedown', (e) => {
+      if (e.target.closest('.modal-backdrop')) return;
+      mouseDown = true;
+      onPullStart(e.clientY);
+    });
+    document.addEventListener('mousemove', (e) => {
+      if (mouseDown) onPullMove(e.clientY, e);
+    });
+    document.addEventListener('mouseup', () => {
+      if (mouseDown) { mouseDown = false; onPullEnd(); }
+    });
+
+    // Hidden RESET: double-tap on "Hello, Amirul Hakim"
+    let lastTap = 0;
+    document.getElementById('reset-trigger').addEventListener('click', () => {
+      const now = Date.now();
+      if (now - lastTap < 360) {
+        isUpdated = false;
+        renderUI(false);
+        if (navigator.vibrate) navigator.vibrate([20, 40, 20]);
+      }
+      lastTap = now;
+    });
+
+    // Hidden SETTINGS: long-press (1.1s) on Logout button
+    let pressTimer = null;
+    const settingsBtn = document.getElementById('settings-trigger');
+    function startHold() {
+      pressTimer = setTimeout(() => {
+        document.getElementById('in-name').value = cfg.name;
+        document.getElementById('in-acc').value = cfg.acc;
+        document.getElementById('in-before').value = cfg.before;
+        document.getElementById('in-win').value = cfg.win;
+        document.getElementById('settings-modal').classList.add('open');
+        if (navigator.vibrate) navigator.vibrate(30);
+      }, 1100);
+    }
+    function cancelHold() { clearTimeout(pressTimer); }
+    settingsBtn.addEventListener('touchstart', startHold, { passive: true });
+    settingsBtn.addEventListener('touchend', cancelHold);
+    settingsBtn.addEventListener('touchmove', cancelHold);
+    settingsBtn.addEventListener('mousedown', startHold);
+    settingsBtn.addEventListener('mouseup', cancelHold);
+    settingsBtn.addEventListener('mouseleave', cancelHold);
+
+    function applyPreset(beforeVal, winVal) {
+      document.getElementById('in-before').value = beforeVal;
+      document.getElementById('in-win').value = winVal;
+    }
+    function closeSettings() {
+      document.getElementById('settings-modal').classList.remove('open');
+    }
+    function saveSettings() {
+      cfg.name = document.getElementById('in-name').value.trim() || 'Amirul Hakim';
+      cfg.acc = document.getElementById('in-acc').value.trim() || '1640 8219 4512';
+      cfg.before = parseFloat(document.getElementById('in-before').value) || 1420.50;
+      cfg.win = parseFloat(document.getElementById('in-win').value) || 5760.00;
+      localStorage.setItem('mae_my_cfg_v2', JSON.stringify(cfg));
+      isUpdated = false;
+      renderUI(false);
+      closeSettings();
+    }
+
+    renderUI(false);
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
