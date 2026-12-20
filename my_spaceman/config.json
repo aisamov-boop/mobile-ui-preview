@@ -1,0 +1,31 @@
+{
+  "game_id": "my_spaceman",
+  "name": "Astronaut",
+  "mode": "crash_live",
+  "video_fit": "cover",
+  "video_size": {
+    "width": 720,
+    "height": 1600
+  },
+  "checkpoints": [
+    0.0
+  ],
+  "haptic_cues": [
+    {
+      "time": 14.3,
+      "duration": 60,
+      "label": "CASHOUT"
+    }
+  ],
+  "hotspots": [
+    {
+      "label": "PLAY",
+      "action": "start",
+      "shape": "rect",
+      "x": 50.0,
+      "y": 66.5,
+      "w": 44.0,
+      "h": 10.0
+    }
+  ]
+}

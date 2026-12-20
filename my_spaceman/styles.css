@@ -1,0 +1,200 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  background-color: #000000;
+  overflow: hidden;
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  background-color: #000000;
+  overflow: hidden;
+  touch-action: none;
+}
+
+#game-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-color: #000000;
+  pointer-events: none;
+}
+
+#game-video.fit-contain {
+  object-fit: contain;
+}
+
+#hotspots-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.hotspot {
+  position: absolute;
+  pointer-events: auto;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.hotspot-label {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: -22px;
+  transform: translateX(-50%);
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.8);
+  color: #38f9d7;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Training Mode visuals (strictly OFF by default) */
+body.training-on .hotspot {
+  background: rgba(0, 255, 163, 0.18);
+  border: 2px dashed rgba(0, 255, 163, 0.92);
+  box-shadow: 0 0 14px rgba(0, 255, 163, 0.45), inset 0 0 12px rgba(0, 255, 163, 0.25);
+}
+
+body.training-on .hotspot.hotspot-circle {
+  border-radius: 50%;
+}
+
+body.training-on .hotspot-label {
+  display: block;
+}
+
+body.training-on .hotspot.hotspot-flash {
+  background: rgba(255, 215, 0, 0.35);
+  border-color: #ffd700;
+}
+
+#reset-zone {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 15%;
+  height: 10%;
+  z-index: 30;
+  background: transparent;
+  touch-action: none;
+}
+
+#training-zone {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 15%;
+  height: 10%;
+  z-index: 30;
+  background: transparent;
+  touch-action: none;
+}
+
+body.training-on #reset-zone {
+  border-right: 1px dashed rgba(255, 99, 71, 0.7);
+  border-bottom: 1px dashed rgba(255, 99, 71, 0.7);
+  background: rgba(255, 99, 71, 0.12);
+}
+
+body.training-on #reset-zone::after {
+  content: "HOLD 0.8s\ARESET";
+  white-space: pre;
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  font-size: 9px;
+  line-height: 1.15;
+  color: rgba(255, 160, 140, 0.95);
+  font-weight: 700;
+}
+
+body.training-on #training-zone {
+  border-left: 1px dashed rgba(56, 249, 215, 0.7);
+  border-bottom: 1px dashed rgba(56, 249, 215, 0.7);
+  background: rgba(56, 249, 215, 0.12);
+}
+
+body.training-on #training-zone::after {
+  content: "3x TAP\ATRAIN";
+  white-space: pre;
+  text-align: right;
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  font-size: 9px;
+  line-height: 1.15;
+  color: rgba(56, 249, 215, 0.95);
+  font-weight: 700;
+}
+
+#training-hud {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  min-width: 190px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.82);
+  border: 1px solid rgba(56, 249, 215, 0.6);
+  color: #e6fffb;
+  font-size: 11px;
+  pointer-events: none;
+}
+
+#training-hud.hidden {
+  display: none;
+}
+
+.hud-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 700;
+}
+
+.hud-sub {
+  margin-top: 2px;
+  font-weight: 500;
+  color: #a0f0e0;
+}
+
+#hud-cue {
+  color: #ffd700;
+  font-weight: 700;
+}

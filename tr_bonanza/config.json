@@ -1,0 +1,25 @@
+{
+  "game_id": "tr_bonanza",
+  "name": "Sweet Bonanza",
+  "mode": "slot_tap",
+  "video_fit": "cover",
+  "video_size": {
+    "width": 720,
+    "height": 1600
+  },
+  "checkpoints": [
+    0.0
+  ],
+  "haptic_cues": [],
+  "hotspots": [
+    {
+      "label": "SPIN",
+      "action": "spin",
+      "shape": "circle",
+      "x": 34.0,
+      "y": 70.0,
+      "w": 32.0,
+      "h": 13.0
+    }
+  ]
+}

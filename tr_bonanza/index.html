@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="theme-color" content="#000000" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Sweet Bonanza</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main id="stage">
+    <video
+      id="game-video"
+      playsinline
+      webkit-playsinline
+      muted
+      preload="auto"
+      poster="./poster.jpg"
+      disablepictureinpicture
+      controlslist="nodownload nofullscreen noremoteplayback"
+    ></video>
+
+    <div id="hotspots-layer" aria-label="Interactive controls"></div>
+
+    <!-- Hidden gesture zones (invisible outside Training Mode) -->
+    <div id="reset-zone" aria-hidden="true"></div>
+    <div id="training-zone" aria-hidden="true"></div>
+
+    <!-- Training Mode HUD (hidden by default) -->
+    <div id="training-hud" class="hidden" aria-hidden="true">
+      <div class="hud-row">
+        <span id="hud-mode">TRAINING</span>
+        <span id="hud-time">0.00s</span>
+      </div>
+      <div class="hud-row hud-sub">
+        <span id="hud-state">READY</span>
+        <span id="hud-cue"></span>
+      </div>
+    </div>
+  </main>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

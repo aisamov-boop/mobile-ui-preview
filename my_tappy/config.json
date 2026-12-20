@@ -1,0 +1,32 @@
+{
+  "game_id": "my_tappy",
+  "name": "Tappy Bird",
+  "mode": "arcade_step",
+  "video_fit": "cover",
+  "video_size": {
+    "width": 720,
+    "height": 1600
+  },
+  "checkpoints": [
+    0.0,
+    6.5
+  ],
+  "haptic_cues": [
+    {
+      "time": 13.2,
+      "duration": 60,
+      "label": "MEGA WIN"
+    }
+  ],
+  "hotspots": [
+    {
+      "label": "PLAY",
+      "action": "play",
+      "shape": "rect",
+      "x": 27.0,
+      "y": 87.5,
+      "w": 67.0,
+      "h": 9.5
+    }
+  ]
+}
